@@ -19,3 +19,16 @@ jobs:
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
       - run: cargo build --release
+
+  # `aicommit-core` is a published library, so its `rust-version` is a promise
+  # to its users. The binary declares none: it builds on the latest stable.
+  msrv:
+    name: aicommit-core builds on its MSRV
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: Swatinem/rust-cache@v2
+      - run: |
+          msrv=$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' Cargo.toml)
+          rustup toolchain install "$msrv" --profile minimal
+          cargo "+$msrv" check -p aicommit-core --locked
