@@ -6,7 +6,6 @@ readme = "../../README.md"
 keywords = ["git", "commit", "ai", "claude", "codex"]
 categories = ["command-line-utilities", "development-tools"]
 edition.workspace = true
-rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
